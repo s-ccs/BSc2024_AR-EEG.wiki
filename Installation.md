@@ -1,5 +1,3 @@
-# Installation
-
 ## 0. Prerequisites
 
 ### Unity Hub
@@ -8,7 +6,7 @@ In order to modify and compile the Unity project you need to have the Unity Engi
 
 Follow the instructions of the Unity Hub installer. To use the Unity Engine you need to have a Unity Account with a free personal license.
 
-![Unity Engine necessary modules](/images/installation/UnityEngineModules.jpg)
+[[/images/installation/UnityEngineModules.jpg|Unity Engine necessary modules]]
 
 This project was developed with Unity 2022.3.20f1. When installing the Unity Engine make sure to select the following modules:
 - "Universal Windows Platform Build Support"
@@ -47,7 +45,7 @@ Extract the ZIP archive if necessary.
 
 Open the CMake GUI
 
-![CMake GUI OpenCV Folders](/images/installation/CMakeOpenCVFolders.jpg)
+[[/images/installation/CMakeOpenCVFolders.jpg|CMake GUI OpenCV Folders]]
 
 Then select the folder of the OpenCV source code as the source code folder.
 
@@ -57,7 +55,7 @@ Click on the "Configure" button at the bottom of the CMake GUI.
 
 If CMake asks for a generator for the project select the Visual Studio version, which was installed by Unity. In this case "Visual Studio 17 2022".
 
-![CMake GUI OpenCV Configuration](/images/installation/CMakeOpenCVConfiguration.jpg)
+[[/images/installation/CMakeOpenCVConfiguration.jpg|CMake GUI OpenCV Configuration]]
 
 After the configuration is done, the CMake GUI will show a list of configuration options, which may be marked red.
 
@@ -104,7 +102,7 @@ Choose whether you want to build the project with Debug or Release configuration
 
 Then open the Properties of the project by right-clicking on the "BThesisCV" project in the right hand explorer sidebar and clicking on "Properties" in the context menu.
 
-![BThesisCV VC++ Directories Configuration](/images/installation/BThesisCVConfiguration1.jpg)
+[[/images/installation/BThesisCVConfiguration1.jpg|BThesisCV VC++ Directories Configuration]]
 
 In the properties window navigate to "VC++ Directories".
 There you need to replace the OpenCV path of the "Include Directories" with the path to the "install/include" directory of the OpenCV build.
@@ -112,7 +110,7 @@ You can replace the path by clicking on the path and then on the small arrow poi
 
 Also replace the path of the "Library Directories" with the path to the "install/x64/vc17/lib" directory of the OpenCV build.
 
-![BThesisCV C/C++ General Configuration](/images/installation/BThesisCVConfiguration2.jpg)
+[[/images/installation/BThesisCVConfiguration2.jpg|BThesisCV C/C++ General Configuration]]
 
 In the "C/C++" - "General" section replace the path of the "Additional Include Directories" with the path to the "install/include" directory of the OpenCV build.
 
@@ -146,7 +144,7 @@ After copying all files select each DLL in Unity and check whether they are excl
 
 ## 4. Compilation of the Unity project
 
-![Unity Project Build Settings](/images/installation/UnityCompilation1.jpg)
+[[/images/installation/UnityCompilation1.jpg|Unity Project Build Settings]]
 
 Click on "File" in the menu of Unity and then click on "Build Settings". In the window that opens up make sure to select "Universal Windows Platform" on the left. If this wasn't selected before click on "Switch Platform" in the bottom right.
 
