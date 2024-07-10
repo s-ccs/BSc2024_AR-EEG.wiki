@@ -41,6 +41,8 @@ This project was developed with OpenCV 4.10.0.
 
 Extract the ZIP archive if necessary.
 
+Do the same for OpenCV Contrib Modules: [OpenCV Contrib GitHub](https://github.com/opencv/opencv_contrib) and extract them into a folder next to the OpenCV source code.
+
 ### 2. CMake Configuration
 
 Open the CMake GUI
@@ -53,7 +55,13 @@ Create a new folder for the build files. In this case create a folder called "bu
 
 Click on the "Configure" button at the bottom of the CMake GUI.
 
-If CMake asks for a generator for the project select the Visual Studio version, which was installed by Unity. In this case "Visual Studio 17 2022".
+[[/images/installation/CMakeOpenCVArchitecture.jpg|CMake GUI OpenCV Architecture Configuration]]
+
+If CMake asks for a generator for the project select the Visual Studio version, which was installed by Unity. In this case "Visual Studio 17 2022". Also select "ARM64" as the Architecture since the Hololens 2 uses an ARM64 processor. Also select "Specify options for cross-compiling" and click on "Next".
+
+[[/images/installation/CMakeOpenCVArchitecture2.jpg|CMake GUI OpenCV Architecture Configuration continued]]
+
+In the next window put "WindowsStore" as the Operating System, "10.0" as the Version and "ARM64" as the Processor. Click on "Finish".
 
 [[/images/installation/CMakeOpenCVConfiguration.jpg|CMake GUI OpenCV Configuration]]
 
@@ -64,11 +72,29 @@ Now you need to **DESELECT** the following options:
 - BUILD_EXAMPLES
 - BUILD_PERF_TESTS
 - BUILD_TESTS
+- BUILD_opencv_videoio
 
 And **SELECT** the following option:
 - BUILD_opencv_world
 
+And deselect the following options if you want to save some space:
+- BUILD_opencv_highui
+- BUILD_opencv_python3
+- BUILD_opencv_python_bindings_generator
+- BUILD_opencv_python_tests
+- BUILD_opencv_java
+- BUILD_opencv_java_bindings_generator
+- BUILD_opencv_js
+- BUILD_opencv_js_bindings_generator
+
+Additionally you need to put the full path of the "opencv_contrib-4.x\modules" directory into the "OPENCV_EXTRA_MODULES_PATH" option.
+
+In order to compile OpenCV for ARM64 you need to add the following options by clicking on Add Entry, Entering the Name, Selecting String Type and setting the value:
+- CMAKE_VS_EFFECTIVE_PLATFORMS = "ARM64"
+
 After deselecting and selecting the necessary options click on the "Configure" button again.
+
+Make sure that the option "BUILD_opencv_aruco" is selected. If not, select it and press "Configure" again.
 
 ### 3. Compilation
 
@@ -98,21 +124,22 @@ If Visual Studio complains about missing workloads, select all of them and let V
 
 ### 2. Configure Dependencies
 
-Choose whether you want to build the project with Debug or Release configuration. This can be done by selecting the configuration in the top bar of Visual Studio.
+Make sure to select "ARM64" as the target platform in the top bar of Visual Studio.
+Choose whether you want to build the project with Debug or Release configuration. This can be done by selecting the configuration in the top bar of Visual Studio. It is recommended to build the project with the Release configuration.
 
-Then open the Properties of the project by right-clicking on the "BThesisCV" project in the right hand explorer sidebar and clicking on "Properties" in the context menu.
+Then open the Properties of the project by right-clicking on the "BThesisCV" project in the right hand explorer sidebar and clicking on "Properties" in the context menu. Also make sure that the correct configuration is selected in the top bar of the Properties window.
 
-[[/images/installation/BThesisCVConfiguration1.jpg|BThesisCV VC++ Directories Configuration]]
-
-In the properties window navigate to "VC++ Directories".
-There you need to replace the OpenCV path of the "Include Directories" with the path to the "install/include" directory of the OpenCV build.
-You can replace the path by clicking on the path and then on the small arrow pointing down at the end of the input and clicking on "Edit...". You can then edit the path in the small window that opens up.
-
-Also replace the path of the "Library Directories" with the path to the "install/x64/vc17/lib" directory of the OpenCV build.
-
-[[/images/installation/BThesisCVConfiguration2.jpg|BThesisCV C/C++ General Configuration]]
+[[/images/installation/BThesisCVConfiguration1.jpg|BThesisCV C/C++ General Configuration]]
 
 In the "C/C++" - "General" section replace the path of the "Additional Include Directories" with the path to the "install/include" directory of the OpenCV build.
+
+[[/images/installation/BThesisCVConfiguration2.jpg|BThesisCV Linker General Configuration]]
+
+In the "Linker" - "General" section replace the path of the "Additional Library Directories" with the path to the "install/ARM64/vc17/lib" directory of the OpenCV build.
+
+[[/images/installation/BThesisCVConfiguration3.jpg|BThesisCV Linker Input Configuration]]
+
+Depending on the version of OpenCV you use, you may need to change the name of the OpenCV .lib file in "Additional Dependencies" in the "Linker" - "Input" section. The name of the .lib file should be "opencv_world4100.lib" for OpenCV 4.10.0. You can find your filename in the "install/ARM64/vc17/lib" directory of the OpenCV build.
 
 After replacing all the paths you can close the Properties window by clicking on "OK".
 
@@ -120,7 +147,7 @@ After replacing all the paths you can close the Properties window by clicking on
 
 Now to build the project, right-click on the solution in the right hand sidebar and click on "Build Solution".
 
-After the compilation is done the resulting "BThesisCV.dll" file will be located in the "BThesisCV/x64/Release" directory.
+After the compilation is done the resulting "BThesisCV.dll" file will be located in the "BThesisCV/ARM64/Release" directory.
 You can now close Visual Studio.
 
 
@@ -136,8 +163,8 @@ While opening the project Unity might ask if you want to open the project, which
 
 After Unity has opened the project you need to copy multiple files into the Assets folder of the project.
 
-- Copy the "opencv_world4100.dll" from the OpenCV directory "build/install/x64/vc17/bin" into the "AR EEG/Assets/Plugins/" directory.
-- Copy the "BThesisCV.dll" from the BThesisCV project directory "BThesisCV/x64/Release" into the "AR EEG/Assets/Plugins/" directory.
+- Copy the "opencv_world4100.dll" from the OpenCV directory "build/install/ARM64/vc17/bin" into the "AR EEG/Assets/Plugins/" directory.
+- Copy the "BThesisCV.dll" from the BThesisCV project directory "BThesisCV/ARM64/Release" into the "AR EEG/Assets/Plugins/" directory.
 
 After copying all files select each DLL in Unity and check whether they are excluded from any platform. This can be checked in the inspector panel on the right after clicking on one DLL in the Explorer in Unity. The DLLs should not be excluded from any platform.
 
