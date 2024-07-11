@@ -16,7 +16,7 @@ The installation of the Unity Engine also installs a version of Visual Studio Co
 
 ### Git
 
-Additionally you need to have Git installed on your system.
+Additionally, you need to have Git installed on your system.
 Windows users can download Git from the official website: [Git Download](https://git-scm.com/download/win).
 
 For other operating systems follow instructions for the specific operating system.
@@ -32,7 +32,7 @@ CMake can be downloaded from the official website: [CMake Download](https://cmak
 
 The BThesis Library needs compiled OpenCV libraries to work.
 
-### 1. Download OpenCV source code
+### 1. Download the OpenCV source code
 
 Download the OpenCV source code from the following GitHub repository: [OpenCV GitHub](https://github.com/opencv/opencv).
 You can clone the repository or download the source code as a zip file.
@@ -51,13 +51,13 @@ Open the CMake GUI
 
 Then select the folder of the OpenCV source code as the source code folder.
 
-Create a new folder for the build files. In this case create a folder called "build" in the OpenCV source code folder and select this folder as the build folder.
+Create a new folder for the build files. In this case, create a folder called "build" in the OpenCV source code folder and select this folder as the build folder.
 
 Click on the "Configure" button at the bottom of the CMake GUI.
 
 [[/images/installation/CMakeOpenCVArchitecture.jpg|CMake GUI OpenCV Architecture Configuration]]
 
-If CMake asks for a generator for the project select the Visual Studio version, which was installed by Unity. In this case "Visual Studio 17 2022". Also select "ARM64" as the Architecture since the Hololens 2 uses an ARM64 processor. Also select "Specify options for cross-compiling" and click on "Next".
+If CMake asks for a generator for the project select the Visual Studio version, which was installed by Unity. In this case "Visual Studio 17 2022". Select "ARM64" as the Architecture since the Hololens 2 uses an ARM64 processor. Then, select "Specify options for cross-compiling" and click on "Next".
 
 [[/images/installation/CMakeOpenCVArchitecture2.jpg|CMake GUI OpenCV Architecture Configuration continued]]
 
@@ -87,7 +87,7 @@ And deselect the following options if you want to save some space:
 - BUILD_opencv_js
 - BUILD_opencv_js_bindings_generator
 
-Additionally you need to put the full path of the "opencv_contrib-4.x\modules" directory into the "OPENCV_EXTRA_MODULES_PATH" option.
+Additionally, you need to put the full path of the "opencv_contrib-4.x\modules" directory into the "OPENCV_EXTRA_MODULES_PATH" option.
 
 In order to compile OpenCV for ARM64 you need to add the following options by clicking on Add Entry, Entering the Name, Selecting String Type and setting the value:
 - CMAKE_VS_EFFECTIVE_PLATFORMS = "ARM64"
@@ -125,9 +125,9 @@ If Visual Studio complains about missing workloads, select all of them and let V
 ### 2. Configure Dependencies
 
 Make sure to select "ARM64" as the target platform in the top bar of Visual Studio.
-Choose whether you want to build the project with Debug or Release configuration. This can be done by selecting the configuration in the top bar of Visual Studio. It is recommended to build the project with the Release configuration.
+Choose whether you want to build the project with the Debug or Release configuration. This can be done by selecting the configuration in the top bar of Visual Studio. It is recommended to build the project with the Release configuration.
 
-Then open the Properties of the project by right-clicking on the "BThesisCV" project in the right hand explorer sidebar and clicking on "Properties" in the context menu. Also make sure that the correct configuration is selected in the top bar of the Properties window.
+Then open the Properties of the project by right-clicking on the "BThesisCV" project in the right-hand explorer sidebar and clicking on "Properties" in the context menu. Also make sure that the correct configuration is selected in the top bar of the Properties window.
 
 [[/images/installation/BThesisCVConfiguration1.jpg|BThesisCV C/C++ General Configuration]]
 
@@ -145,7 +145,7 @@ After replacing all the paths you can close the Properties window by clicking on
 
 ### 3. Build the Project
 
-Now to build the project, right-click on the solution in the right hand sidebar and click on "Build Solution".
+Now to build the project, right-click on the solution in the right-hand sidebar and click on "Build Solution".
 
 After the compilation is done the resulting "BThesisCV.dll" file will be located in the "BThesisCV/ARM64/Release" directory.
 You can now close Visual Studio.
@@ -155,7 +155,7 @@ You can now close Visual Studio.
 
 Now that all dependencies are prepared you can set up the Unity project.
 
-Open Unity Hub and go to "Projects". Then click the "Add" button in the top and select the "AR EEG" Folder located at "src/AR EEG" and click "Open".
+Open Unity Hub and go to "Projects". Then click the "Add" button at the top and select the "AR EEG" Folder located at "src/AR EEG" and click "Open".
 
 Depending on what version of the Unity Engine you have installed it will ask you to confirm the upgrade of the project to the version of the Unity Engine you have installed. You can also download the original version used by the project if you want. In case you have chosen to use a newer version click on "Change version".
 
@@ -177,7 +177,7 @@ Click on "File" in the menu of Unity and then click on "Build Settings". In the 
 
 Then make sure that the Architecture is set to "ARM 64-bit", the setting "Build and Run on" is set to "Local Machine" and the Build Configuration is set to "Release".
 
-After that you can click on Build, which will ask you for a directory for the build files. After selecting a directory Unity will generate the Visual Studio files for the Unity project. It will open a new Explorer window when it is done.
+After that, you can click on Build, which will ask you for a directory for the build files. After selecting a directory Unity will generate the Visual Studio files for the Unity project. It will open a new Explorer window when it is done.
 
 Open the earlier selected Build directory and open the "AR EEG.sln" solution in Visual Studio.
 
@@ -191,10 +191,10 @@ This will result in an App Package, which can be used to install the application
 
 There are multiple ways to sideload applications on the Hololens. Look up your favorite way and follow those instructions.
 
-In this case we sideload the application using the web interface (Windows Device Portal) of the Hololens. This web interface needs to be enabled on the Hololens.
+In this case, we sideload the application using the web interface (Windows Device Portal) of the Hololens. This web interface needs to be enabled on the Hololens.
 
-To enable the web interface open the settings of the Hololens and navigate to "Update & Security" -> "For developers". There you can enable the "Device Portal" setting. It will show you the IP Adress of the Hololens in its network. Make sure your PC is connected to the same Network as the Hololens.
+To enable the web interface open the settings of the Hololens and navigate to "Update & Security" -> "For developers". There you can enable the "Device Portal" setting. It will show you the IP Address of the Hololens in its network. Make sure your PC is connected to the same Network as the Hololens.
 
-Then open up the Device Portal by accessing the IP Adress of the Hololens in a browser.
+Then open up the Device Portal by accessing the IP Address of the Hololens in a browser.
 
-In the Device Portal click on "Views" and then "Apps". In the top left of the page select "Local Storage" and click on "Choose File" to select the App Package you created earlier. Then click on "Install" to install the application on the Hololens. Wait for it to finish uploading and installing. After that the application is installed on the Hololens and can be started.
+In the Device Portal click on "Views" and then "Apps". In the top left of the page select "Local Storage" and click on "Choose File" to select the App Package you created earlier. Then click on "Install" to install the application on the Hololens. Wait for it to finish uploading and installing. After that, the application is installed on the Hololens and can be started.
