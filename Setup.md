@@ -18,7 +18,7 @@ For the Hololens to be able to track the EEG cap in 3D space, there need to be m
 - Marker 4: Between Electrode C6 and T8 on the right side of the cap
 - Marker 5: Between Electrode CZ and FCZ on the top of the cap
 
-You can print the markers from the "src/arucomarkers.pdf" file. Note that the markers need a bit of white space around them for the Hololens to be able to detect them better.
+You can print the markers from the "src/arucomarkers.pdf" file. Note that the markers need a bit of white space around them for the Hololens to be able to detect them better. The markers have the IDs 1 to 5 and are from the 4x4_50 dictionary.
 
 [comment]: <> (Images of cap with markers)
 
@@ -37,6 +37,9 @@ Starting server on port 10000
 
 After those lines appear, the script waits for the Hololens to connect.
 
+> [!WARNING]
+> If the Hololens loses connection to that script, it will exit and has to be restarted manually for a new connection.
+
 ## 3. Setup of the Hololens
 
 After installing the AR EEG App Package on the Hololens you can start the Application.
@@ -49,6 +52,8 @@ If the visualizations are still misaligned, you can click on the "Manual" button
 
 After the initial calibration, the position of the electrodes will update each time the hololens detects a marker.
 
+> [!IMPORTANT]
+> If the markers are still misaligned, the camera calibration may needs to be updated. It was originally done by using the checkerboard pattern of the repository [HoloLensCamCalib](https://github.com/qian256/HoloLensCamCalib/tree/master). The checkerboard pattern has to be printed on a piece of paper. The Hololens was used to take pictures of the pattern. Follow online instructions on how images have to be taken. The images were then resized to 1280x720 pixels and fed into the calibration script of the aforementioned repository. The script created calibration parameters that have to be put into the BThesisCV.cpp (lines 70 and 76) file of the BThesisCV project. This has to be recompiled and imported into the Unity project. For compilation instructions see the Installation instructions in this wiki.
 
 ## 4. Connecting to the LSL Stream
 

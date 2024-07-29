@@ -30,6 +30,11 @@ CMake can be downloaded from the official website: [CMake Download](https://cmak
 
 ## 1. OpenCV Compilation
 
+> [!NOTE]
+> The compilation of OpenCV is only necessary if you need another version or want to update the BThesisCV library.
+> Otherwise the OpenCV DLLs used in the project are already compiled for x64 and ARM64 systems and can be found in the "AR EEG/Assets/Plugins" directory.
+> The version of OpenCV as of writing this is: 4.10.0
+
 The BThesis Library needs compiled OpenCV libraries to work.
 
 ### 1. Download the OpenCV source code
@@ -112,6 +117,10 @@ This will compile OpenCV into the "install" directory inside of the "build" fold
 
 ## 2. Compilation of the BThesisCV library
 
+> [!NOTE]
+> The compilation of the BThesisCV library is only necessary if you want to update the library or compile it for another version of OpenCV.
+> The current version is already compiled and imported into the Unity project.
+
 Now that you have compiled OpenCV, you can continue to compile the BThesisCV library.
 
 ### 1. Open the Project
@@ -163,11 +172,16 @@ While opening the project Unity might ask if you want to open the project, which
 
 After Unity has opened the project you need to copy multiple files into the Assets folder of the project.
 
-- Copy the "opencv_world4100.dll" from the OpenCV directory "build/install/ARM64/vc17/bin" into the "AR EEG/Assets/Plugins/" directory.
-- Copy the "BThesisCV.dll" from the BThesisCV project directory "BThesisCV/ARM64/Release" into the "AR EEG/Assets/Plugins/" directory.
+- Copy the "opencv_world4100.dll" from the OpenCV directory "build/install/ARM64/vc17/bin" into the "AR EEG/Assets/Plugins/WSA" directory.
+- Copy the "BThesisCV.dll" from the BThesisCV project directory "BThesisCV/ARM64/Release" into the "AR EEG/Assets/Plugins/WSA" directory.
+
+> [!NOTE]
+> If DLLs were compiled for x64 instead of ARM64 systems, the files need to go into the parent folder of the "WSA" directory.
 
 After copying all files select each DLL in Unity and check whether they are excluded from any platform. This can be checked in the inspector panel on the right after clicking on one DLL in the Explorer in Unity. The DLLs should not be excluded from any platform.
 
+> [!NOTE]
+> The files only need to be copied if changed. The current version of those files is already available
 
 ## 4. Compilation of the Unity project
 
