@@ -18,9 +18,11 @@ For the Hololens to be able to track the EEG cap in 3D space, there need to be m
 - Marker 4: Between Electrode C6 and T8 on the right side of the cap
 - Marker 5: Between Electrode CZ and FCZ on the top of the cap
 
-You can print the markers from the "src/arucomarkers.pdf" file. Note that the markers need a bit of white space around them for the Hololens to be able to detect them better. The markers have the IDs 1 to 5 and are from the 4x4_50 dictionary.
+You can print the markers from the "src/arucomarkers.pdf" file. Note that the markers need a bit of white space around them for the Hololens to be able to detect them better. The markers have the IDs 1 to 5 and are from the 4x4_50 dictionary. They have to be of the size 10x10mm.
 
-[comment]: <> (Images of cap with markers)
+[[/images/setup/arucomarkers.jpg|Example of how ArUco markers have to be placed onto the EEG cap]]
+
+This image shows an example of some of the ArUco markers placed between electrodes on the EEG cap.
 
 ## 2. Setup of the HoloLSLBridge.py script
 
