@@ -98,11 +98,6 @@ The test script "customFeatureMatcherEllipses.py" already includes a version of 
 
 This script was used to test the detection and tracking of ArUco markers with a webcam. It uses OpenCV to capture camera frames and convert them into a greyscale image. After that, it uses OpenCV's algorithm for ArUco detection and estimates the poses of those markers. These positions could later be used in Unity to get the 3D position of ArUco markers in the Unity world.
 
-### customFeatureMatcherEllipsisAruco.py
-
-This script contains a good part of the original "customFeatureMatcherEllipsis.py" script until the point, where it identifies the colors of electrodes. After that, it just contains the "arucoDetection.py" script to detect ArUco markers in the camera feed. It does nothing else and is kind of redundant.
-
-
 ## LSL
 
 ### LSLHoloBridge
@@ -138,9 +133,13 @@ The project is built for the Hololens 2 and uses the MRTK3 for the UI and the in
 
 All of the interesting stuff is in the "Assets" folder of the Unity project. There are several subfolders, some of which I'll explain in the following sections.
 
+### Icons
+
+This folder contains the App Icons for the Hololens.
+
 ### Models
 
-This folder contains all 3D models used in this project. This is currently a Photoscan of the EEG cap on the styrofoam head and a circle 3D model with a hole, which is used as a temporary visualization for the electrodes until there is a better one.
+This folder contains all 3D models used in this project. There is a Photoscan of the EEG cap on the styrofoam head and a circle 3D model with a hole, which is used as a temporary visualization for the electrodes until there is a better one. Additionally, there is a model of a generic head in there used for moving virtual electrodes at better positions than they have originally based on the 3D positions file of the EEG cap.
 
 ### Plugins
 
@@ -164,7 +163,7 @@ The "LSLStreamSelector" prefab is a UI window, which was used to display all det
 
 The "SpatialMeshPrefab" just contains the necessary components to display the spatial mesh of the Hololens and to make it interactable. This is not used anymore but may be interesting in the future. The idea was to use the spatial mesh to detect the EEG cap and place the electrodes on it, but the spatial mesh is too rough and not accurate enough for this.
 
-Then there is the prefab "ArucoMarker", which is used to visualize detected ArUco markers in 3D space. It is used to help the user check, whether all the ArUco markers have been detected at the correct positions.
+Then there is the prefab "TestAruco", which is used to visualize detected ArUco markers in 3D space. It is used to help the user check, whether all the ArUco markers have been detected at the correct positions. Similarly, there is a prefab called "TestElectrode", which just contains a small red sphere.
 
 ### Scenes
 

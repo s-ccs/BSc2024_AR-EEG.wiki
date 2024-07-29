@@ -24,7 +24,14 @@ You can print the markers from the "src/arucomarkers.pdf" file. Note that the ma
 
 This image shows an example of some of the ArUco markers placed between electrodes on the EEG cap.
 
+> [!IMPORTANT]
+> If this application is used with a cap that has a different layout of electrodes, the positions of the markers have to be adjusted in the Unity project. The names of the electrodes are hardcoded in the "ElectrodeInitializer.cs" file. The available electrodes and their 3D positions are defined at the bottom of this script. The positions for ArUco markers are defined in the CalibrateAutomaticPose method of that script. Make sure to replace all occurrences of electrode names used in calls of the "averagePos([name1], [name2])" method. The two names should be the electrode the marker sits between.
+
 ## 2. Setup of the HoloLSLBridge.py script
+
+> [!IMPORTANT]
+> If this application is used with a cap that has a different amount of channels, the amount of channels in the "HoloLSLBridge.py" script must be changed!
+> Line 13 contains the number of channels. Change it to the number of channels of the LSL stream.
 
 The Hololens can't receive the LSL stream directly. That's why this LSL Bridge script is necessary. It receives the LSL stream and sends it to the Hololens.
 At this point, you can start the script, which should autodetect the LSL stream and wait for the Hololens to connect.
